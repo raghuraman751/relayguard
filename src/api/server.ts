@@ -860,7 +860,7 @@ const DASHBOARD_HTML = `<!DOCTYPE html>
                 "<span class='badge DEAD_LETTER'>DLQ</span> <strong>" + j.idempotencyKey + "</strong>" +
                 "<div class='job-meta'>" + (j.lastError || "Exhausted retries") + "</div>" +
               "</div>" +
-              "<button class='btn-replay' onclick=\"replayJob('" + j.id + "')\">Replay</button>" +
+              "<button class='btn-replay' data-id='" + j.id + "' onclick='replayJob(this.dataset.id)'>Replay</button>" +
             "</div>"
           );
         }).join("")
